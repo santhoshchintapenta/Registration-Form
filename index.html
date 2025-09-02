@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Student Registration Form</title>
+	<style>
+		body {
+			background-color: #BDDDFC;
+			font-family: Arial, sans-serif;
+		}
+		form {
+			width: 700px;
+			margin: 20px auto;
+			background: white;
+			padding: 20px;
+			border-radius: 8px;
+			box-shadow: 0 0 10px #ccc;
+		}
+		table {
+			width: 100%;
+		}
+		td {
+			padding: 8px;
+			vertical-align: top;
+		}
+		input[type="text"],
+		input[type="email"],
+		input[type="password"],
+		input[type="date"],
+		select,
+		textarea {
+			width: 100%;
+			padding: 6px;
+			box-sizing: border-box;
+			border: 1px solid #ccc;
+			border-radius: 4px;
+			font-size: 1rem;
+		}
+		input[type="file"] {
+			font-size: 1rem;
+		}
+		input[type="submit"] {
+			background-color: #3f8efc;
+			color: white;
+			padding: 10px 30px;
+			border: none;
+			border-radius: 6px;
+			font-size: 1.2rem;
+			cursor: pointer;
+			transition: background-color 0.3s;
+		}
+		input[type="submit"]:hover {
+			background-color: #326ac0;
+		}
+		.error {
+			color: #d93025;
+			font-size: 0.9rem;
+			margin-top: 3px;
+		}
+		.checkbox-group, .radio-group {
+			display: flex;
+			gap: 15px;
+			flex-wrap: wrap;
+		}
+	</style>
+</head>
+<body>
+
+<form id="registrationForm" action="/register" method="post" enctype="multipart/form-data" novalidate>
+	<table>
+		<tr>
+			<td colspan="2" align="center"><h1>Student Registration Form</h1></td>
+		</tr>
+
+		<tr>
+			<td>Roll no. :</td>
+			<td><input type="text" name="rollno" required></td>
+		</tr>
+
+		<tr>
+			<td>Student name :</td>
+			<td>
+				<input type="text" name="firstname" placeholder="First Name" required />
+				-
+				<input type="text" name="lastname" placeholder="Last Name" required />
+			</td>
+		</tr>
+
+		<tr>
+			<td>Father's name :</td>
+			<td><input type="text" name="fathername" required></td>
+		</tr>
+
+		<tr>
+			<td>Date of birth :</td>
+			<td><input type="date" name="dob" required></td>
+		</tr>
+
+		<tr>
+			<td>Mobile no. :</td>
+			<td><input type="text" name="mobileno" placeholder="10-digit mobile number" required></td>
+		</tr>
+
+		<tr>
+			<td>Email id :</td>
+			<td><input type="email" name="email" required></td>
+		</tr>
+
+		<tr>
+			<td>Password :</td>
+			<td><input type="password" name="password" required></td>
+		</tr>
+
+		<tr>
+			<td>Gender :</td>
+			<td class="radio-group">
+				<label><input type="radio" name="gender" value="Male" required> Male</label>
+				<label><input type="radio" name="gender" value="Female"> Female</label>
+				<label><input type="radio" name="gender" value="Other"> Other</label>
+			</td>
+		</tr>
+
+		<tr>
+			<td>Department :</td>
+			<td class="checkbox-group">
+				<label><input type="checkbox" name="department" value="CSM"> CSM</label>
+				<label><input type="checkbox" name="department" value="CSE"> CSE</label>
+				<label><input type="checkbox" name="department" value="IT"> IT</label>
+				<label><input type="checkbox" name="department" value="ECE"> ECE</label>
+				<label><input type="checkbox" name="department" value="Civil"> Civil</label>
+				<label><input type="checkbox" name="department" value="Mech"> Mech</label>
+			</td>
+		</tr>
+
+		<tr>
+			<td>Course :</td>
+			<td>
+				<select name="course" required>
+					<option value="">-- Select Current Course --</option>
+					<option value="Python">Python</option>
+					<option value="Node">Node</option>
+					<option value="JavaScript">JavaScript</option>
+					<option value="React">React</option>
+					<option value="Full stack">Full stack</option>
+				</select>
+			</td>
+		</tr>
+
+		<tr>
+			<td>Student photo :</td>
+			<td><input type="file" name="photo" accept="image/png, image/jpeg" required></td>
+		</tr>
+
+		<tr>
+			<td>City :</td>
+			<td><input type="text" name="city" required></td>
+		</tr>
+
+		<tr>
+			<td>Address :</td>
+			<td><textarea name="address" rows="5" required></textarea></td>
+		</tr>
+
+		<tr>
+			<td colspan="2" align="center">
+				<input type="submit" value="Register" />
+			</td>
+		</tr>
+	</table>
+</form>
+
+<script src="validate.js"></script>
+
+</body>
+</html>
